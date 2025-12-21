@@ -1,6 +1,12 @@
+from typing import List
+
 import requests
+from requests import HTTPError, Timeout
 
 from src.constants import API_URL
+
+from ..utils.write_law import write_law
+from .types import TLawResponse
 
 
 class LawService:
@@ -12,7 +18,6 @@ class LawService:
     def get_laws_by_query(self, search_params: str):
         try:
             # function to get URLSearchParams
-            print(search_params)
             res = requests.get(
                 f"{API_URL}/eli/acts/search?limit={self._limit}&offset={self._offset}",
                 search_params,
@@ -21,7 +26,7 @@ class LawService:
             self._total_count = data["totalCount"]
             return [self._law_response(law) for law in data["items"]]
 
-        except Exception as e:
+        except HTTPError as e:
             print(e)
 
     def go_to_page(self, page_number: int):
@@ -40,7 +45,7 @@ class LawService:
 
         return self.get_laws_by_query()
 
-    def _law_response(self, law):
+    def _law_response(self, law) -> List[TLawResponse]:
         pathToPdf = f"/eli/acts/{law['ELI']}/text.pdf" if law["textPDF"] else None
         return {
             "title": law["title"],
@@ -48,6 +53,22 @@ class LawService:
             "announcementDate": law["announcementDate"],
             "pathToPdf": pathToPdf,
         }
+
+    def download_law(self, law: TLawResponse):
+        try:
+            res = requests.get(
+                f"{API_URL}{law['pathToPdf']}",
+                headers={"Accept": "application/octet-stream"},
+                stream=True,
+                timeout=10,
+            )
+            res.raise_for_status()
+            write_law(res)
+
+        except HTTPError as e:
+            print(f"HTTP Error: {e}")
+        except Timeout:
+            print("Timeout error")
 
     @property
     def current_page(self):

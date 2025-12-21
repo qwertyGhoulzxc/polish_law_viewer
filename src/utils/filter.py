@@ -17,8 +17,8 @@ from urllib.parse import quote, urlencode
 class FilterParams:
     yearFrom: Optional[int] = None
     yearTo: Optional[int] = None
-    keywords: Optional[str] = None
-    inForce: Literal[0, 1] = 1
+    keyword: Optional[str] = None
+    inForce: Literal[0, 1, None] = None
 
     def generate_url_search_params(self):
         """generate dateFrom -To by year first day and last day of years"""
