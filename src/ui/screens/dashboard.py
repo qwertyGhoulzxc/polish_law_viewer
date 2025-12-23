@@ -1,0 +1,33 @@
+import customtkinter as ctk
+
+from ...services.laws import LawService
+from ...utils.filter import FilterParams
+from ..components.filter_sidebar import FilterSideBar
+from ..components.law_list import LawList
+
+
+class DashboardScreen(ctk.CTkFrame):
+    def __init__(self, parent, controller):
+        super().__init__(parent)
+        self.controller = controller
+
+        self.filter_params = FilterParams()
+        self.law_service = LawService()
+        self.laws = []
+
+        filters_wrapper = ctk.CTkFrame(self)
+        filters_wrapper.pack(side="left", expand=True, fill="both")
+        self.filters = FilterSideBar(filters_wrapper)
+        self.filters.pack(expand=True)
+
+        self.law_list = LawList(
+            self,
+        )
+        self.law_list.pack(side="left", expand=True, fill="both", padx=10, pady=10)
+        self.request_data()
+
+    def request_data(self):
+        self.laws = self.law_service.get_laws_by_query(
+            self.filter_params.generate_url_search_params()
+        )
+        self.law_list.update_laws(self.laws)

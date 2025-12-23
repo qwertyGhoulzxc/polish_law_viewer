@@ -1,0 +1,38 @@
+import customtkinter as ctk
+
+from .screens.dashboard import DashboardScreen
+
+
+class App(ctk.CTk):
+    def __init__(self):
+        super().__init__()
+        self.title("Przeglądarka aktów Prawnych")
+        self.geometry("1024x768")
+
+        self.grid_rowconfigure(0, weight=1)
+        self.grid_columnconfigure(0, weight=1)
+
+        self.container = ctk.CTkFrame(self)
+        self.container.grid(row=0, column=0, sticky="nsew")
+        self.container.grid_rowconfigure(0, weight=1)
+        self.container.grid_columnconfigure(0, weight=1)
+
+        self.frames = {}
+        self._init_screens()
+        self.show_frame("DashboardScreen")
+
+    def _init_screens(self):
+        screens = [DashboardScreen]
+        for Screen in screens:
+            screen_name = Screen.__name__
+
+            frame = Screen(parent=self.container, controller=self)
+            self.frames[screen_name] = frame
+            frame.grid(row=0, column=0, sticky="nsew")
+
+    def show_frame(self, screen_name):
+        frame = self.frames[screen_name]
+        frame.tkraise()
+
+    def quit_app(self):
+        self.destroy()

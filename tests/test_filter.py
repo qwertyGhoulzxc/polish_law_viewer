@@ -5,8 +5,7 @@ def test_generate_url_search_params():
     law_filters = FilterParams(2020, 2024, "smt_law", 0)
     search_params = law_filters.generate_url_search_params()
     assert (
-        search_params
-        == "dateFrom=2020-01-01&dateTo=2024-12-31&keywords=smt_law&inForce=0"
+        search_params == "dateFrom=2020-01-01&dateTo=2024-12-31&title=smt_law&inForce=0"
     )
 
 
@@ -15,7 +14,7 @@ def test_generate_url_search_params_keywords_with_spaces():
     search_params = law_filters.generate_url_search_params()
     assert (
         search_params
-        == "dateFrom=2020-01-01&dateTo=2024-12-31&keywords=smt%20law&inForce=0"
+        == "dateFrom=2020-01-01&dateTo=2024-12-31&title=smt%20law&inForce=0"
     )
 
 
@@ -28,4 +27,4 @@ def test_generate_url_search_params_with_none_field():
 def test_generate_url_search_params_with_none_obj():
     law_filters = FilterParams()
     search_params = law_filters.generate_url_search_params()
-    assert search_params == ""
+    assert search_params == "inForce=0"

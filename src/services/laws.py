@@ -18,10 +18,19 @@ class LawService:
     def get_laws_by_query(self, search_params: str):
         try:
             # function to get URLSearchParams
+            HEADERS = {
+                "Accept": "application/json",
+            }
             res = requests.get(
-                f"{API_URL}/eli/acts/search?limit={self._limit}&offset={self._offset}",
-                search_params,
+                f"{API_URL}/eli/acts/search?limit={self._limit}&offset={self._offset}&{search_params}",
+                headers=HEADERS,
             )
+            if "application/json" not in res.headers.get("Content-Type", ""):
+                raise RuntimeError(
+                    "WAF blocked request.\n"
+                    f"Status: {res.status_code}\n"
+                    f"Body: {res.text[:10]}"
+                )
             data = res.json()
             self._total_count = data["totalCount"]
             return [self._law_response(law) for law in data["items"]]
@@ -54,7 +63,8 @@ class LawService:
             "pathToPdf": pathToPdf,
         }
 
-    def download_law(self, law: TLawResponse):
+    @staticmethod
+    def download_law(law: TLawResponse):
         try:
             res = requests.get(
                 f"{API_URL}{law['pathToPdf']}",
@@ -69,6 +79,8 @@ class LawService:
             print(f"HTTP Error: {e}")
         except Timeout:
             print("Timeout error")
+        except Exception as e:
+            print(e)
 
     @property
     def current_page(self):
