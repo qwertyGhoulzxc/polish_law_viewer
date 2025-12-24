@@ -6,6 +6,17 @@ from .screens.dashboard import DashboardScreen
 
 
 class App(ctk.CTk):
+    """
+    Application UI controller
+
+    Displays:
+        - Screens from the list
+
+    Methods:
+        show_frame(): Shows current screen of the app.
+        quite_app(): Make all required functions before quit app.
+    """
+
     def __init__(self):
         super().__init__()
         self.title(APP_NAME)
