@@ -7,11 +7,25 @@ from ..components.law_list import LawList
 
 
 class DashboardScreen(ctk.CTkFrame):
-    def __init__(self, parent, controller):
+    """
+    Main dashboard screen of the application.
+
+    Displays:
+        - Filters component.
+        - Law List component.
+
+    Args:
+        parent (ctk.CTkFrame): Reference to parent component.
+
+    Methods:
+        request_data(): Request data via filters.
+
+    """
+
+    def __init__(self, parent):
         super().__init__(
             parent,
         )
-        self.controller = controller
 
         self.filter_params = FilterParams()
         self.law_service = LawService()

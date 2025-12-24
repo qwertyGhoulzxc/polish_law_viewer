@@ -11,6 +11,23 @@ from ...utils.write_law import get_path
 
 
 class LawItem(ctk.CTkFrame):
+    """
+    Law Item UI component for representing main information about the law.
+
+    Displays:
+        - Text title of the law.
+        - Text is that law now active.
+        - Text date of publication this law.
+
+    Args:
+        parent (ctk.CTkFrame): Reference to parent component.
+        law (TLawResponse): Law data dict.
+
+    Methods:
+        _make_all_items_clickable(func): Function that apply handler {func} to the all children.
+        open_pdf(): Button click handler. Open PDF file in default application of your's OS system.
+    """  # noqa: E501
+
     def __init__(self, parent, law: TLawResponse):
         super().__init__(
             parent,
@@ -71,7 +88,6 @@ class LawItem(ctk.CTkFrame):
             child.bind("<Button-1>", command=func)
 
     def open_pdf(self, event=None):
-        # before u need to load it
         path = get_path(self.law["id"])
 
         LawService.download_law(self.law)

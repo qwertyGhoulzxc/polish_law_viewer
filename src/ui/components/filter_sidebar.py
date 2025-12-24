@@ -5,6 +5,24 @@ from ...utils.filter import FilterParams
 
 
 class FilterSideBar(ctk.CTkFrame):
+    """
+    Sidebar  UI component for filtering laws.
+
+    Displays:
+        - Text input for search law by title.
+        - Year range (2 inputs) filter (from - to).
+        - Checkbox for active filters only.
+        - Apply filters button.
+
+    Args:
+        parent_place (ctk.CTkFrame): Parent component where sidebar is placed.
+        parent (ctk.CTkFrame): Reference to parent component, used to access filter params and request data.
+
+    Methods:
+        _apply_filters(): Button click handler. Takes filter values from interacted by user components and apply it to the application filters
+        _update_years_entries_after_validation(): Edit year range inputs if provided data was incorrect or doesn't entered.
+    """  # noqa: E501
+
     def __init__(self, parent_place, parent):
         super().__init__(parent_place, corner_radius=10, fg_color="#080b14")
 
@@ -65,7 +83,7 @@ class FilterSideBar(ctk.CTkFrame):
         )
         apply_filters_btn.pack(fill="x", padx=10, pady=(10, 15))
 
-    def _apply_filters(self, event=None):
+    def _apply_filters(self, event=None) -> None:
         year_from = self.entry_from.get()
         year_to = self.entry_to.get()
         search = self.search_entry.get()
@@ -76,7 +94,7 @@ class FilterSideBar(ctk.CTkFrame):
         self._update_years_entries_after_validation()
         self.parent.request_data(True)
 
-    def _update_years_entries_after_validation(self):
+    def _update_years_entries_after_validation(self) -> None:
         filters: FilterParams = self.parent.filter_params
         self.entry_from.delete(0, "end")
         self.entry_from.insert(0, filters.year_from)

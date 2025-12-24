@@ -4,10 +4,27 @@ import customtkinter as ctk
 
 from ...services.laws import LawService
 
-# last page render to load
-
 
 class Pagination(ctk.CTkFrame):
+    """
+    Pagination UI component to navigate through list of laws.
+
+    Displays:
+        - Prev and Next page buttons.
+        - Current page button and neighbor page buttons.
+
+    Args:
+        parent (ctk.CTkFrame): Reference to parent component.
+        law_service (LawService): Using for getting state of pages.
+        request_data (DashboardScreen.request_data): Using for request new data and rerender UI.
+
+    Methods:
+        render(): Render component.
+        go_to_page(page): Go to the {page}.
+        _page_btn(page_num): Draw button with {page_num}.
+        _prev_or_next_btn(type): Draw prev or next button via {type} .
+    """
+
     def __init__(self, parent, law_service: LawService, request_data):
         super().__init__(
             parent,
@@ -49,8 +66,6 @@ class Pagination(ctk.CTkFrame):
         self._prev_or_next_btn(type="next")
 
     def go_to_page(self, page: int):
-        # Remake architecture with this functions
-        print(f"page is {page}")
         self.law_service.go_to_page(page)
         self.request_data()
 

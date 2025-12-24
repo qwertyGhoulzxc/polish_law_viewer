@@ -8,6 +8,24 @@ from .pagination import Pagination
 
 
 class LawList(ctk.CTkScrollableFrame):
+    """
+    Law List UI component show laws and pagination.
+
+    Displays:
+        - List of Law Item components
+        - Pagination component
+
+    Args:
+        parent (ctk.CTkFrame): Reference to parent component.
+        law_service (LawService): For props drilling into Pagination component.
+        request_data (DashboardScreen.request_data): For props drilling into Pagination component.
+
+
+    Methods:
+        render(): Destroy previous components with old data and renders this component with new data.
+        update_laws(laws): Update laws data and calls new render.
+    """
+
     def __init__(self, parent, law_service, request_data):
         super().__init__(
             parent,

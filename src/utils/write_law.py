@@ -12,7 +12,17 @@ def get_path(name: str):
     return save_dir / f"{Path(name).name}.pdf"
 
 
-def write_law(res: Response, name: str):
+def write_law(res: Response, name: str) -> None:
+    """
+    Save the law response as a PDF file to the cache directory
+
+    Args:
+        res (Response): Response object containing binary PDF file
+        name (str): File name
+
+    Returns:
+         None
+    """
     try:
         file_path = get_path(name)
         save_dir.mkdir(exist_ok=True)
@@ -24,7 +34,7 @@ def write_law(res: Response, name: str):
         print("Error with writing file to the system")
 
 
-def delete_cache():
+def delete_cache() -> None:
     try:
         if save_dir.is_dir() and save_dir.exists():
             shutil.rmtree(save_dir)

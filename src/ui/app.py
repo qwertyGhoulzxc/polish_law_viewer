@@ -29,7 +29,7 @@ class App(ctk.CTk):
         for Screen in screens:
             screen_name = Screen.__name__
 
-            frame = Screen(parent=self.container, controller=self)
+            frame = Screen(parent=self.container)
             self.frames[screen_name] = frame
             frame.grid(
                 row=0,
