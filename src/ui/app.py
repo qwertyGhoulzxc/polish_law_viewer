@@ -1,5 +1,6 @@
 import customtkinter as ctk
 
+from ..constants import APP_NAME
 from ..utils.write_law import delete_cache
 from .screens.dashboard import DashboardScreen
 
@@ -7,7 +8,7 @@ from .screens.dashboard import DashboardScreen
 class App(ctk.CTk):
     def __init__(self):
         super().__init__()
-        self.title("Przeglądarka aktów Prawnych")
+        self.title(APP_NAME)
         self.geometry("1024x768")
 
         self.grid_rowconfigure(0, weight=1)
