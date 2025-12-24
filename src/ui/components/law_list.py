@@ -11,10 +11,11 @@ class LawList(ctk.CTkScrollableFrame):
     def __init__(self, parent, law_service, request_data):
         super().__init__(
             parent,
-            fg_color="transparent",
+            fg_color="#080b14",
             orientation="vertical",
             width=590,
             height=758,
+            corner_radius=0,
         )
         self.laws = []
         self.law_items = []

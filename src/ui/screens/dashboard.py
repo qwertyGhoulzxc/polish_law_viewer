@@ -8,20 +8,26 @@ from ..components.law_list import LawList
 
 class DashboardScreen(ctk.CTkFrame):
     def __init__(self, parent, controller):
-        super().__init__(parent)
+        super().__init__(
+            parent,
+        )
         self.controller = controller
 
         self.filter_params = FilterParams()
         self.law_service = LawService()
         self.laws = []
 
-        filters_wrapper = ctk.CTkFrame(self)
+        filters_wrapper = ctk.CTkFrame(self, fg_color="#12161f", corner_radius=0)
         filters_wrapper.pack(side="left", expand=True, fill="both")
         self.filters = FilterSideBar(filters_wrapper, self)
         self.filters.pack(expand=True)
 
         self.law_list = LawList(self, self.law_service, self.request_data)
-        self.law_list.pack(side="left", expand=True, fill="both", padx=10, pady=10)
+        self.law_list.pack(
+            side="left",
+            expand=True,
+            fill="both",
+        )
         self.request_data()
 
     def request_data(self, is_new_filters=False):

@@ -59,7 +59,8 @@ class Pagination(ctk.CTkFrame):
         ctk.CTkButton(
             self,
             text=page_num,
-            fg_color="green" if current_page == page_num else "yellow",
+            fg_color="#00b262" if current_page == page_num else "#282d3d",
+            hover_color="#00b262" if current_page == page_num else "#343a52",
             width=40,
             height=40,
             command=lambda p=page_num: self.go_to_page(p),
@@ -80,7 +81,8 @@ class Pagination(ctk.CTkFrame):
             btn = ctk.CTkButton(
                 self,
                 text="->" if type == "next" else "<-",
-                fg_color="red",
+                fg_color="#697dbc",
+                hover_color="#5c70ad",
                 width=40,
                 height=40,
                 command=lambda p=current_page: self.go_to_page(

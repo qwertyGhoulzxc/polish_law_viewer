@@ -12,7 +12,12 @@ from ...utils.write_law import get_path
 
 class LawItem(ctk.CTkFrame):
     def __init__(self, parent, law: TLawResponse):
-        super().__init__(parent, width=550, height=130, fg_color="gray")
+        super().__init__(
+            parent,
+            width=550,
+            height=130,
+            fg_color="#282d3d",
+        )
         self.law = law
         self.pack_propagate(False)
         # Title
@@ -24,7 +29,7 @@ class LawItem(ctk.CTkFrame):
             text=self.display_title + "\n",
             font=("Arial", 16),
             fg_color="transparent",
-            text_color="#333333",
+            text_color="#e9f0f5",
             wraplength=520,
             justify="left",
         )
@@ -35,7 +40,7 @@ class LawItem(ctk.CTkFrame):
             self,
             text="Aktywny\n" if self.law["status"] else "Nieaktywny\n",
             fg_color="transparent",
-            text_color="lightgreen" if law["status"] else "red",
+            text_color="#00b262" if law["status"] else "#ff1648",
             font=("Arial", 16),
         )
         self.is_active_lbl.place(relx=1.0, rely=1.0, anchor="se", x=-5, y=-16)
@@ -46,7 +51,7 @@ class LawItem(ctk.CTkFrame):
             self,
             text=f"{self.date_obj.strftime('%d-%m-%Y')}",
             fg_color="transparent",
-            text_color="#333333",
+            text_color="#e9f0f5",
             font=("Arial", 16),
         )
 

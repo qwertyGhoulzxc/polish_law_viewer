@@ -73,6 +73,8 @@ class LawService:
             print(e)
 
     def go_to_page(self, page_number: int):
+        if self.current_page == page_number:
+            return
         print(f"go to page: {self.cashed_search_params}")
         if self._total_count is None:
             # refresh the data if it is expired or some bugs

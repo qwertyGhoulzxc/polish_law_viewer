@@ -20,8 +20,8 @@ class App(ctk.CTk):
 
         self.frames = {}
         self._init_screens()
-        self.show_frame("DashboardScreen")
         self.protocol("WM_DELETE_WINDOW", self.quit_app)
+        self.show_frame("DashboardScreen")
 
     def _init_screens(self):
         screens = [DashboardScreen]
@@ -30,7 +30,11 @@ class App(ctk.CTk):
 
             frame = Screen(parent=self.container, controller=self)
             self.frames[screen_name] = frame
-            frame.grid(row=0, column=0, sticky="nsew")
+            frame.grid(
+                row=0,
+                column=0,
+                sticky="nsew",
+            )
 
     def show_frame(self, screen_name):
         frame = self.frames[screen_name]

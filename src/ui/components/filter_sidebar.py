@@ -6,24 +6,28 @@ from ...utils.filter import FilterParams
 
 class FilterSideBar(ctk.CTkFrame):
     def __init__(self, parent_place, parent):
-        super().__init__(
-            parent_place, width=200, corner_radius=0, fg_color="transparent"
-        )
+        super().__init__(parent_place, corner_radius=10, fg_color="#080b14")
+
         self.parent = parent
-        title_lbl = ctk.CTkLabel(self, text="Filtry:", font=("Arial", 22, "bold"))
-        title_lbl.pack(anchor="w", pady=(0, 10))
+        title_lbl = ctk.CTkLabel(
+            self, text="Filtry:", font=("Arial", 22, "bold"), text_color="#e9f0f5"
+        )
+        title_lbl.pack(anchor="w", pady=(15, 10), padx=15)
         # Search input
         self.search_entry = ctk.CTkEntry(
-            self, placeholder_text="Wpisz nazwę rosporządzenia"
+            self, placeholder_text="Wpisz nazwę rosporządzenia", fg_color="#12161f"
         )
-        self.search_entry.pack(fill="x", pady=10)
+        self.search_entry.pack(fill="x", pady=10, padx=15)
 
         # Date filters
         date_container = ctk.CTkFrame(self, fg_color="transparent")
         date_container.pack(pady=10)
         # Year from
         self.entry_from = ctk.CTkEntry(
-            date_container, placeholder_text=f"{RANGE_OF_YEARS_FILTERS[0]}", width=60
+            date_container,
+            placeholder_text=f"{RANGE_OF_YEARS_FILTERS[0]}",
+            width=60,
+            fg_color="#12161f",
         )
         self.entry_from.pack(padx=(0, 5), side="left")
 
@@ -31,7 +35,10 @@ class FilterSideBar(ctk.CTkFrame):
         sep.pack(side="left")
         # Year To
         self.entry_to = ctk.CTkEntry(
-            date_container, placeholder_text=f"{RANGE_OF_YEARS_FILTERS[1]}", width=60
+            date_container,
+            placeholder_text=f"{RANGE_OF_YEARS_FILTERS[1]}",
+            width=60,
+            fg_color="#12161f",
         )
         self.entry_to.pack(padx=(5, 0), side="left")
 
@@ -42,8 +49,10 @@ class FilterSideBar(ctk.CTkFrame):
             text="Obowiązujące akty prawne",
             font=("Arial", 16),
             variable=self.is_active_chb_state,
+            fg_color="#697dbc",
+            hover_color="#5c70ad",
         )
-        self.is_active_chb.pack(pady=10)
+        self.is_active_chb.pack(pady=10, padx=15)
 
         apply_filters_btn = ctk.CTkButton(
             self,
@@ -51,8 +60,10 @@ class FilterSideBar(ctk.CTkFrame):
             font=("Arial", 18),
             height=35,
             command=self._apply_filters,
+            fg_color="#697dbc",
+            hover_color="#5c70ad",
         )
-        apply_filters_btn.pack(fill="x")
+        apply_filters_btn.pack(fill="x", padx=10, pady=(10, 15))
 
     def _apply_filters(self, event=None):
         year_from = self.entry_from.get()
