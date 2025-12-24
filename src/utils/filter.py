@@ -51,7 +51,6 @@ class FilterParams:
                 continue
 
             params[field.name] = val
-        print(params)
         return urlencode(params, quote_via=quote)
 
     def set_and_validate_data(
@@ -97,7 +96,7 @@ class FilterParams:
         if year_from_int > max_year:
             self.year_from = max_year
         elif year_from_int < min_year:
-            self.year_from_int = min_year
+            self.year_from = min_year
         else:
             self.year_from = year_from_int
 
@@ -107,3 +106,6 @@ class FilterParams:
             self.year_to = min_year
         else:
             self.year_to = year_to_int
+
+        if year_from_int > year_to_int:
+            self.year_to = year_from_int
