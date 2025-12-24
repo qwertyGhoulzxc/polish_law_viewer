@@ -1,5 +1,6 @@
 import customtkinter as ctk
 
+from ..utils.write_law import delete_cache
 from .screens.dashboard import DashboardScreen
 
 
@@ -20,6 +21,7 @@ class App(ctk.CTk):
         self.frames = {}
         self._init_screens()
         self.show_frame("DashboardScreen")
+        self.protocol("WM_DELETE_WINDOW", self.quit_app)
 
     def _init_screens(self):
         screens = [DashboardScreen]
@@ -35,4 +37,5 @@ class App(ctk.CTk):
         frame.tkraise()
 
     def quit_app(self):
+        delete_cache()
         self.destroy()

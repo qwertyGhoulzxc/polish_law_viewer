@@ -7,7 +7,7 @@ import customtkinter as ctk
 
 from ...services.laws import LawService
 from ...services.types import TLawResponse
-from ...utils.write_law import file_path
+from ...utils.write_law import get_path
 
 
 class LawItem(ctk.CTkFrame):
@@ -56,21 +56,23 @@ class LawItem(ctk.CTkFrame):
         self._make_all_items_clickable(self.open_pdf)
 
     def _make_all_items_clickable(self, func):
-        self.configure(cursor="hand")
+        self.configure(cursor="hand2")
         self.bind("<Button-1>", command=func)
         for child in self.winfo_children():
             try:
-                child.configure(cursor="hand")
+                child.configure(cursor="hand2")
             except:
                 pass
             child.bind("<Button-1>", command=func)
 
     def open_pdf(self, event=None):
         # before u need to load it
+        path = get_path(self.law["id"])
+
         LawService.download_law(self.law)
         if platform.system() == "Darwin":
-            os.system(f'open "{file_path}"')
+            os.system(f'open "{path}"')
         elif platform.system() == "Windows":
-            os.startfile(file_path)
+            os.startfile(path)
         else:
-            os.system(f'xdg-open "{file_path}"')
+            os.system(f'xdg-open "{path}"')

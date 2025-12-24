@@ -17,17 +17,15 @@ class DashboardScreen(ctk.CTkFrame):
 
         filters_wrapper = ctk.CTkFrame(self)
         filters_wrapper.pack(side="left", expand=True, fill="both")
-        self.filters = FilterSideBar(filters_wrapper)
+        self.filters = FilterSideBar(filters_wrapper, self)
         self.filters.pack(expand=True)
 
-        self.law_list = LawList(
-            self,
-        )
+        self.law_list = LawList(self, self.law_service, self.request_data)
         self.law_list.pack(side="left", expand=True, fill="both", padx=10, pady=10)
         self.request_data()
 
-    def request_data(self):
+    def request_data(self, is_new_filters=False):
         self.laws = self.law_service.get_laws_by_query(
-            self.filter_params.generate_url_search_params()
+            self.filter_params.generate_url_search_params(), is_new_filters
         )
         self.law_list.update_laws(self.laws)

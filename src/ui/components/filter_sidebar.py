@@ -5,11 +5,10 @@ from ...utils.filter import FilterParams
 
 
 class FilterSideBar(ctk.CTkFrame):
-    def __init__(
-        self,
-        parent,
-    ):
-        super().__init__(parent, width=200, corner_radius=0, fg_color="transparent")
+    def __init__(self, parent_place, parent):
+        super().__init__(
+            parent_place, width=200, corner_radius=0, fg_color="transparent"
+        )
         self.parent = parent
         title_lbl = ctk.CTkLabel(self, text="Filtry:", font=("Arial", 22, "bold"))
         title_lbl.pack(anchor="w", pady=(0, 10))
@@ -64,7 +63,7 @@ class FilterSideBar(ctk.CTkFrame):
             year_from, year_to, search, is_active
         )
         self._update_years_entries_after_validation()
-        self.parent.request_data()
+        self.parent.request_data(True)
 
     def _update_years_entries_after_validation(self):
         filters: FilterParams = self.parent.filter_params
@@ -72,6 +71,3 @@ class FilterSideBar(ctk.CTkFrame):
         self.entry_from.insert(0, filters.year_from)
         self.entry_to.delete(0, "end")
         self.entry_to.insert(0, filters.year_to)
-
-
-# TODO: filters years from - to and search
