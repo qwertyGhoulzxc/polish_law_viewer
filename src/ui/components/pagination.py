@@ -60,7 +60,6 @@ class Pagination(ctk.CTkFrame):
 
     def render(self):
         self.total_pages = self.law_service.get_total_pages()
-        print(f"total pages: {self.total_pages}")
         self._prev_or_next_btn(type="prev")
         self._render_page_number_buttons()
         self._prev_or_next_btn(type="next")

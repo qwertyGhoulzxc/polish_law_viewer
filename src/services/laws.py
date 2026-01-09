@@ -2,7 +2,6 @@ from math import ceil
 from typing import List
 
 import requests
-from requests import HTTPError, Timeout
 
 from src.constants import API_URL
 
@@ -10,6 +9,7 @@ from ..utils.write_law import write_law
 from .types import TLawResponse
 
 
+# TODO: return empty array if no internet connection or smt for not to break app, and make UI error handling
 class LawService:
     """
     Service for fetching laws via HTTP. Downloading law PDF's.
@@ -49,7 +49,6 @@ class LawService:
             HEADERS = {
                 "Accept": "application/json",
             }
-
             res = requests.get(
                 f"{API_URL}/eli/acts/search?limit={self._limit}&offset={self._offset}&{search_params}",
                 headers=HEADERS,
@@ -61,8 +60,8 @@ class LawService:
             self._total_count = data["totalCount"]
             return [self._law_response(law) for law in data["items"]]
 
-        except HTTPError as e:
-            print(e)
+        except requests.HTTPError:
+            return []
 
     def _law_response(self, law) -> List[TLawResponse]:
         pathToPdf = f"/eli/acts/{law['ELI']}/text.pdf" if law["textPDF"] else None
@@ -86,17 +85,16 @@ class LawService:
             res.raise_for_status()
             write_law(res, law["id"])
 
-        except HTTPError as e:
-            print(f"HTTP Error: {e}")
-        except Timeout:
-            print("Timeout error")
-        except Exception as e:
-            print(e)
+        except requests.HTTPError:
+            return False
+        except requests.Timeout:
+            return False
+        except Exception:
+            return False
 
     def go_to_page(self, page_number: int):
         if self.current_page == page_number:
             return
-        print(f"go to page: {self._cashed_search_params}")
         if self._total_count is None:
             # refresh the data if it is expired or some bugs
             self.get_laws_by_query(self._cashed_search_params)
