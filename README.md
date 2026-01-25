@@ -30,7 +30,7 @@ A desktop application designed to streamline the search and retrieval of Polish 
 1.  **Clone the repository**
 
     ```bash
-    git clone [https://github.com/your-username/przegladarka-aktow-prawnych.git](https://github.com/your-username/przegladarka-aktow-prawnych.git)
+    git clone [https://github.com/qwertyGhoulzxc/przegladarka-aktow-prawnych.git](https://github.com/qwertyGhoulzxc/przegladarka-aktow-prawnych.git)
     cd przegladarka-aktow-prawnych
     ```
 
